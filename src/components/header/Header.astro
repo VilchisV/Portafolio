@@ -1,0 +1,16 @@
+---
+import ThemeIcon from "@components/ThemeIcon.astro";
+import NavMenu from "./NavMenu.astro";
+import menuData from "./menuData.json"
+import Button from "@shared/components/Button.astro";
+---
+
+<header class="header flex items-center justify-between w-full py-4 px-30 shadow shadow-secondary/10 bg-primary">
+    <p class="header-logo font-bold text-xl">Logo</p>
+    <div class="header-container flex gap-6 items-center">
+    
+    <NavMenu {menuData} />
+    <ThemeIcon />
+    <Button label="Descargar CV" href="/public/docs/mi_cv.pdf"/>
+    </div>
+</header>

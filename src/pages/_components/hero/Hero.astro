@@ -1,0 +1,29 @@
+---
+import userData from "@shared/data/userData.json"
+import HeroContent from "./HeroContent.astro";
+import SocialLinks from "@shared/components/SocialLinks.astro";
+interface userData{
+    name:string;
+    shortDesc:string;
+    location:string;
+    availability:boolean;
+    profileImg:string;
+}
+
+---
+
+<section class="hero flex items-center justify-center w-full h-screen gap-10">
+    <HeroContent 
+    {...userData}>
+    <SocialLinks />
+    </HeroContent>
+    <div class="profile-pic w-[280px] h-80">
+        <img class="w-full h-full object-cover object-center" src={userData.profileImg} alt={userData.name} width="280" height="320">
+    </div>
+</section>
+
+<style>
+    .profile-pic{
+        box-shadow:26px 22px 1px 8px var(--color-tertiary);
+    }
+</style>

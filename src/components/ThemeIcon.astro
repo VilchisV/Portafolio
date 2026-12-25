@@ -1,0 +1,43 @@
+---
+
+
+
+---
+<button id="theme-button"class="cursor-pointer group 2-6 h-6">
+    <iconify-icon id="icon-theme" class="group-hover:scale-[1]"icon="line-md:sun-rising-loop" width="24" height="24"></iconify-icon>
+</button>
+
+<script is:inline>
+const iconTheme= document.getElementById("icon-theme");
+const theme=(
+    ()=>{
+        const localStorageTheme=localStorage?.getItem("them")?? "";
+        if(["dark","loght"].includes(localStorageTheme)){
+            return localStorageTheme;
+        }
+        if(window.matchMedia("(prefers-color-scheme:dark").matches){
+            return "dark"
+        }
+        return "light"
+    }
+)()
+
+if(theme==="light"){
+    document.documentElement.classList.remove("dark");
+}else{
+        document.documentElement.classList.add("dark");
+}
+
+window.localStorage.setItem("theme",theme);
+
+const handleToogleClick=()=>{
+    const element =document.documentElement;
+    element.classList.toggle("dark");
+    const isDark =element.classList.contains("dark");
+    localStorage.setItem("them",isDark ? "dark":"light");
+    iconTheme.setAttribute("icon",isDark ? "line-md:moon-filled-loop": "line-md:sun-rising-loop")
+}
+
+document.getElementById("theme-button")?.addEventListener("click",handleToogleClick)
+
+</script>
