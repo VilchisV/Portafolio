@@ -1,0 +1,63 @@
+---
+import AboutContent from "./aboutMe.md"
+---
+
+<section class="about flex justify-center flex-col gap-4 w-full min-h-screen bg-secondary-bg p-4">
+    <div class="flex items-center justify-center px-4 py-3 bg-tag-bg bg-gray-200 w-[105px] h-7 rounded-xl mx-auto">
+        <h2 class="font-medium text-#4b5563">Sobre mí</h2>
+    </div>
+
+    <article class="flex justify-center gap-10 mx-auto">
+
+        <div class="about-pic max-w-[400px] h-[480px] overflow-hidden rounded-xl">
+    <img
+        class="w-full h-full object-cover object-[50%_20%]"
+        src="/public/images/github.jpeg" alt="mi avatar"
+        width="280"
+        height="320"
+    />
+    </div>
+        <div class="about-content flex flex-col gap-5 max-w-[584px]">
+                <AboutContent />
+        </div>
+    </article>
+</section>
+
+<style is:inline>
+    .about-pic{
+        box-shadow:-19px 20px 1px 9px #b8bfc93d;
+    }
+
+    .about-content{
+        & h3{
+            font-weight: 600;
+            font-size:2rem;
+            margin-bottom: 1rem;
+        }
+        & p:not(:last-child){
+            margin-bottom: 1rem;
+        }
+
+        & a{
+            text-decoration: underline;
+            text-underline-offset: 1px;
+        }
+
+        & div:has(>ul){
+            display: flex;
+            gap:2rem;
+        }
+
+        & ul{
+            display: flex;
+            flex-direction: column;
+            gap:1rem;
+        }
+
+        & li{
+            list-style-type: disc;
+            margin-left: 1.7rem;
+
+        }
+    }
+</style>

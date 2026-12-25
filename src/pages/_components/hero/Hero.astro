@@ -12,18 +12,24 @@ interface userData{
 
 ---
 
-<section class="hero flex items-center justify-center w-full h-screen gap-10">
+<section class="hero flex items-center justify-center w-full h-screen gap-10 max-w-[1100px] mx-auto">
     <HeroContent 
     {...userData}>
     <SocialLinks />
     </HeroContent>
-    <div class="profile-pic w-[280px] h-80">
-        <img class="w-full h-full object-cover object-center" src={userData.profileImg} alt={userData.name} width="280" height="320">
-    </div>
+    <div class="profile-pic w-[600px] max-w-full h-80 overflow-hidden rounded-xl">
+    <img
+        class="w-full h-full object-cover object-[50%_20%]"
+        src={userData.profileImg}
+        alt={userData.name}
+        width="280"
+        height="320"
+    />
+</div>
 </section>
 
 <style>
     .profile-pic{
-        box-shadow:26px 22px 1px 8px var(--color-tertiary);
+        box-shadow:26px 22px 1px 8px #b8bfc93d;
     }
 </style>

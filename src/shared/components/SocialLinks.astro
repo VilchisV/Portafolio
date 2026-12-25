@@ -3,15 +3,22 @@ import socialLinksData from '@shared/data/SocialLinksData.json';
 
 ---
 
- <div class="social-icons flex item-center gap-4">
+
+<div class="social-icons flex items-center gap-4">
     {
-        socialLinksData.map(({label,icon,link})=>(
-            <div class="flex flex-col relative items-center justify-center group">
-                <iconify-icon icon={icon} width="24" height="24"/>
-                <span class="hidden absolute top-10 group-hover:block bg-secondary text-primary rounded-sm p-2 transition-all transition-discrete">
+        socialLinksData.map(({ label, icon, link }) => (
+            <a
+                href={link}
+                aria-label={label}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group relative flex items-center justify-center"
+            >
+                <iconify-icon icon={icon} width="24" height="24" />
+                <span class="pointer-events-none absolute top-10 z-50 whitespace-nowrap rounded-sm bg-secondary p-2 text-primary opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                     {label}
                 </span>
-            </div>
+            </a>
         ))
     }
 </div>
