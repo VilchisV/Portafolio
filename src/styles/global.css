@@ -5,12 +5,16 @@
     --color-secundary:#111827;
     --color-button-primary:#030712;
     --color-tertiary:#4b5563;
+    --color-tag-bg:#E5E7EB;
+    --color-secondary-bg:#f9fafb;
 }
 .dark{
     --color-primary:#030712;
     --color-secundary:#f9fafb;
     --color-button-primary:#f1f1f1;
     --color-tertiary:#d1d5db;
+    --color-tag-bg:#374151;
+    --color-secondary-bg:#111827;
 }
 
 body{

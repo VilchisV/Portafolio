@@ -1,0 +1,33 @@
+---
+import SkillsContent from "./skill.md";
+---
+
+<section class="skills flex flex-col gap-4 w-full max-w-[1024px] mx-auto p-4">
+    <h2 class="font-semibold text-2xl text-center">Tecnologías</h2>
+    <div class="skills-content flex flex-col gap-3 w-full min-w-0">
+        <SkillsContent />
+    </div>
+</section>
+
+<style is:inline>
+    .skills-content h4 { font-weight: 600; margin-top: .5rem; }
+
+    .carrusel {
+        overflow: hidden;
+        & p { display: flex; flex-wrap: wrap; gap: .5rem; }
+        & img { display: block; height: 28px; width: auto; max-width: none; }
+    }
+    .carrusel.activo {
+        mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+    .carrusel-pista {
+        display: flex;
+        width: max-content;
+        animation: desplazar var(--duracion) linear infinite;
+    }
+    .carrusel:hover .carrusel-pista { animation-play-state: paused; }
+    .carrusel-grupo { display: flex; gap: .5rem; padding-right: .5rem; }
+
+    @keyframes desplazar { to { transform: translateX(-50%); } }
+</style>
+
