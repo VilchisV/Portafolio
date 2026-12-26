@@ -1,0 +1,81 @@
+---
+// @ts-nocheck
+// Carrusel reutilizable: recibe los items por props.
+// Cada item es { name, logo }. Con reverse, se mueve al revés.
+const { items = [], duration = 0, reverse = false } = Astro.props;
+const list = Array.isArray(items) ? items : [];
+// Se repite hasta llenar el ancho y se duplica para el loop infinito
+const half = [...list, ...list, ...list];
+const loop = [...half, ...half];
+---
+
+{list.length > 0 && (
+  <div class="logo-carousel">
+    <div
+      class:list={["logo-track", { "logo-track-reverse": reverse }]}
+      style={`animation-duration: ${duration}s`}
+    >
+      {loop.map((item) => (
+        <div class="logo-item">
+          <img src={item.logo} alt={item.name} loading="lazy" />
+          <span>{item.name}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+)}
+
+<style>
+  .logo-carousel {
+    width: 100%;
+    overflow: hidden;
+    padding: 0.5rem 0;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+
+  .logo-track {
+    display: flex;
+    align-items: flex-start;
+    gap: 2.5rem;
+    width: max-content;
+    animation: logo-scroll linear infinite;
+  }
+
+  .logo-track-reverse {
+    animation-direction: reverse;
+  }
+
+  .logo-carousel:hover .logo-track {
+    animation-play-state: paused;
+  }
+
+  .logo-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    min-width: 5rem;
+  }
+
+  .logo-item img {
+    height: 3rem;
+    width: auto;
+  }
+
+  .logo-item span {
+    font-size: 0.8rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  @keyframes logo-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+</style>

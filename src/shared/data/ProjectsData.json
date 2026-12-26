@@ -1,0 +1,41 @@
+ [{
+    "slug": "afterparty",
+    "image": "/public/images/img",
+    "title": "AfterParty-Ecommerce",
+    "type": "Proyecto académico · Contribución",
+    "description":
+      "Vista 'About us' con HTML, CSS y Bootstrap desde diseño en Figma; flujo colaborativo con Git/GitHub por ramas hasta fusionar a main.",
+    "technologies": ["HTML", "CSS", "Bootstrap", "Figma", "Git", "GitHub"],
+    "href": "https://github.com/AngelSantiagoR/AfterParty"
+  },
+  {
+    "slug":"ptar",
+    "image": "/public/images/ptar.png",
+    "title": "Página Web PTAR",
+    "type": "Front-end · Contribución",
+    "description":
+      "Interfaz de monitoreo de la planta de tratamiento de aguas residuales de la FES Acatlán, con gráficas dinámicas y autenticación por rol.",
+    "technologies": ["HTML", "CSS", "JavaScript", "Django", "Python", "Pandas"],
+    "href": "https://github.com/venom-snake709/planta_agua"
+  },
+  {
+    "slug": "gestor-tareas",
+    "image": "/public/images/gestor-tareas.png",
+    "title": "Gestor de tareas",
+    "type": "Proyecto personal",
+    "description":
+      "App web para crear, completar y eliminar actividades con fecha límite, desplegada en Render.",
+    "technologies": ["HTML", "CSS", "JavaScript", "Render"],
+    "href": "https://github.com/VilchisV/Gestor_de_tareas"
+  },
+  {
+    "slug": "capycode",
+    "image": "/public/images/capy.png",
+    "title": "CapyCode",
+    "type": "Proyecto personal",
+    "description":
+      "Sistema en Python para la gestión de una óptica: agenda y citas, clientes, inventario, productos y ventas.",
+    "technologies": ["Python", "Pandas"],
+    "href": "https://github.com/VilchisV/Proyecto"
+  }
+ ]

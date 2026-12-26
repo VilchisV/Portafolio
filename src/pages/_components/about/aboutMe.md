@@ -1,4 +1,4 @@
-### Acerca de mi
+
 - 👨‍💻 Como desarrollador Full Stack Java, exploro constantemente nuevas tecnologías para mejorar mis habilidades.
 - 💬 Pregúntame sobre bases de datos (diseño y administración), aplicaciones web y Python.
 - 🌱 Estoy aprendiendo [Docker](https://docs.docker.com/get-started/), [AWS](https://aws.amazon.com/getting-started/) y [.NET](https://dotnet.microsoft.com/learn).

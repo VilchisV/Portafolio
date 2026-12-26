@@ -11,23 +11,24 @@ interface userData{
 }
 
 ---
-
-<section class="hero flex items-center justify-center w-full h-screen gap-10 max-w-[1100px] mx-auto">
-    <HeroContent 
-    {...userData}>
+<section
+  id="inicio"
+  class="mx-auto grid w-full max-w-[1100px] items-center gap-12 px-4 py-16 scroll-mt-24 md:grid-cols-[1.2fr_1fr] md:py-24"
+>
+  <HeroContent {...userData}>
     <SocialLinks />
-    </HeroContent>
-    <div class="profile-pic w-[600px] max-w-full h-80 overflow-hidden rounded-xl">
-    <img
-        class="w-full h-full object-cover object-[50%_20%]"
-        src={userData.profileImg}
-        alt={userData.name}
-        width="280"
-        height="320"
-    />
-</div>
-</section>
+  </HeroContent>
 
+  <div class="profile-pic mx-auto aspect-[4/5] w-full max-w-[340px] overflow-hidden rounded-2xl md:max-w-[380px]">
+    <img
+      class="h-full w-full object-cover object-[50%_20%]"
+      src={userData.profileImg}
+      alt={userData.name}
+      width="380"
+      height="475"
+    />
+  </div>
+</section>
 <style>
     .profile-pic{
         box-shadow:26px 22px 1px 8px #b8bfc93d;

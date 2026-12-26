@@ -1,5 +1,4 @@
-[
-  { "id": "sobre-mi", "name": "Sobre mí" },
-  { "id": "proyectos", "name": "Proyectos" },
-  { "id": "contacto", "name": "Contacto" }
-]
+{"about": "Sobre mí",
+"contact": "Contacto",
+"projects": "Proyectos",
+"tecnology": "Tecnologías"}
