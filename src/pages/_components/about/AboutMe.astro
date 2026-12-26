@@ -1,11 +1,12 @@
 ---
 import AboutContent from "./aboutMe.md"
+import Tag from "@shared/components/Tag.astro"
+import SectionTag from "@shared/data/TagsData.json"
 ---
 
-<section class="about flex justify-center flex-col gap-4 w-full min-h-screen bg-secondary-bg p-4">
-    <div class="flex items-center justify-center px-4 py-3 bg-tag-bg bg-gray-200 w-[105px] h-7 rounded-xl mx-auto">
-        <h2 class="font-medium text-#4b5563">Sobre mí</h2>
-    </div>
+<section id="about" class="about flex justify-center flex-col gap-4 w-full h-9/10 bg-secondary-bg p-4 scroll-mt-24">
+    
+    <Tag label={SectionTag.about} />
 
     <article class="flex justify-center gap-10 mx-auto">
 

@@ -1,18 +1,7 @@
 [
-    {
-        "href":"#",
-        "label":"Home"
-    },
-        {
-        "href":"#about",
-        "label":"Sobre mi"
-    },
-        {
-        "href":"#projects",
-        "label":"Proyectos"
-    },
-        {
-        "href":"#contact",
-        "label":"Contacto"
-    }
+  { "href": "#inicio", "label": "Inicio" },
+  { "href": "#about", "label": "Sobre mí" },
+  { "href": "#tecnology", "label": "Tecnologías" },
+  { "href": "#projects", "label": "Proyectos" },
+  { "href": "#contact", "label": "Contacto" }
 ]

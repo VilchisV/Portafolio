@@ -1,0 +1,16 @@
+---
+import Tag from "@shared/components/Tag.astro"
+import SectionTag from "@shared/data/TagsData.json"
+import ProjectCard from "./ProjectsContent.astro";
+import ProjectsData from "@shared/data/ProjectsData.json";
+---
+
+<section id="projects" class="projects flex justify-center flex-col gap-4 w-full h-9/10 bg-secondary-bg p-4 scroll-mt-24">
+  <Tag label={SectionTag.projects} />
+
+  <div class="grid gap-6 sm:grid-cols-2">
+    {ProjectsData.map((project) => (
+      <ProjectCard project={project} />
+    ))}
+  </div>
+</section>

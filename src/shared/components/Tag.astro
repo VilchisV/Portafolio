@@ -1,11 +1,11 @@
 ---
 interface Props {
-  name: string;
+  label: string;
 }
 
-const { name } = Astro.props;
+const { label } = Astro.props;
 ---
 
-<div class="flex items-center justify-center px-4 bg-gray-200 w-fit h-7 rounded-xl mx-auto">
-  <h2 class="font-medium text-[#4b5563]">{name}</h2>
+<div class="flex items-center justify-center px-4 py-3 bg-tag-bg w-fit min-w-[105px] h-7 rounded-xl mx-auto">
+  <span class="text-sm font-medium text-primary-text">{label}</span>
 </div>

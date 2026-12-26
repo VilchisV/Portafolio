@@ -1,25 +1,84 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
-@theme{
-    --color-primary:#ffffff;
-    --color-secundary:#111827;
-    --color-button-primary:#030712;
-    --color-tertiary:#4b5563;
-    --color-tag-bg:#E5E7EB;
-    --color-secondary-bg:#f9fafb;
-}
-.dark{
-    --color-primary:#030712;
-    --color-secundary:#f9fafb;
-    --color-button-primary:#f1f1f1;
-    --color-tertiary:#d1d5db;
-    --color-tag-bg:#374151;
-    --color-secondary-bg:#111827;
+
+@theme {
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+    --color-primary: #ffffff;
+    --color-secundary: #111827;
+    --color-button-primary: #030712;
+    --color-tertiary: #4b5563;
+    --color-tag-bg: #e5e7eb;
+    --color-secondary-bg: #f9fafb;
+    --color-section-alt: #f3f4f6;
 }
 
-body{
+.dark {
+    --color-primary: #030712;
+    --color-secundary: #f9fafb;
+    --color-button-primary: #f1f1f1;
+    --color-tertiary: #d1d5db;
+    --color-tag-bg: #374151;
+    --color-secondary-bg: #111827;
+    --color-section-alt: #0b1220;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
     background-color: var(--color-primary);
-    color:var(--color-secundary)
+    color: var(--color-secundary);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
 
+/* Escala de tamaños: títulos grandes, texto cómodo de leer */
+h1 {
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
 
+h2 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+p {
+    font-size: 1rem;
+    color: var(--color-tertiary);
+}
+
+/* Fondo alternado para separar visualmente cada sección.
+   Se aplica a la <section> que quieras destacar. */
+.section-alt {
+    background-color: var(--color-section-alt);
+    border-radius: 1.5rem;
+}
+
+.nav-link {
+    opacity: 0.6;
+    transition: opacity 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.nav-active {
+    opacity: 1;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 6px;
 }

@@ -1,0 +1,46 @@
+---
+// @ts-nocheck
+import Layout from "@layouts/Layout.astro";
+import TechCarousel from "./_components/TechCarousel.astro";
+
+export function getStaticPaths() {
+  const modules = import.meta.glob("../../content/projects/*.md", { eager: true });
+  console.log("MD encontrados:", Object.keys(modules));
+  return Object.entries(modules).map(([path, mod]) => ({
+    params: { slug: path.split("/").pop().replace(".md", "") },
+    props: { frontmatter: mod.frontmatter, Content: mod.Content },
+  }));
+}
+
+
+const { frontmatter, Content } = Astro.props;
+const { title, type, technologies, href, image } = frontmatter;
+---
+
+<Layout title={`${title} — Victor Vilchis`}>
+  <main class="mx-auto flex w-full max-w-[900px] flex-col gap-8 p-4 py-16">
+    <a href="/#projects" class="text-sm font-bold hover:opacity-70">← Volver a proyectos</a>
+
+    <h1 class="text-center text-4xl font-bold text-primary-text">{title}</h1>
+
+    <div class="aspect-video w-full overflow-hidden rounded-2xl bg-tag-bg shadow">
+      <img src={image} alt={`Imagen del proyecto ${title}`} class="h-full w-full object-cover" />
+    </div>
+
+    <div class="prose max-w-none text-gray-600 dark:text-gray-300">
+      <Content />
+    </div>
+
+    <div class="flex flex-col gap-3">
+      <h2 class="text-lg font-bold text-primary-text">Tecnologías</h2>
+      <TechCarousel technologies={technologies} />
+    </div>
+
+    {href && (
+      <a href={href} target="_blank" rel="noopener noreferrer"
+         class="w-fit rounded-xl bg-tag-bg px-5 py-3 font-bold text-primary-text hover:opacity-80">
+        Ver repositorio en GitHub →
+      </a>
+    )}
+  </main>
+</Layout>
