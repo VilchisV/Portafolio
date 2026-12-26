@@ -1,0 +1,68 @@
+---
+// @ts-nocheck
+import { techBadges } from "./TechData.js";
+
+const { technologies = [] } = Astro.props;
+const list = Array.isArray(technologies) ? technologies : [];
+// Dos mitades idénticas: la animación mueve hasta -50% y reinicia sin salto
+const half = [...list, ...list];
+const loop = [...half, ...half];
+---
+
+{list.length > 0 && (
+  <div class="tech-carousel" aria-label="Tecnologías utilizadas">
+    <div class="tech-track">
+      {loop.map((tech) =>
+        techBadges[tech] ? (
+          <img src={techBadges[tech]} alt={tech} class="tech-badge" loading="lazy" />
+        ) : (
+          <span class="tech-pill">{tech}</span>
+        )
+      )}
+    </div>
+  </div>
+)}
+
+<style>
+  .tech-carousel {
+    width: 100%;
+    overflow: hidden;
+    padding: 0.5rem 0;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+
+  .tech-track {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: max-content;
+    animation: tech-scroll 18s linear infinite;
+  }
+
+  .tech-carousel:hover .tech-track {
+    animation-play-state: paused;
+  }
+
+  .tech-badge {
+    height: 2rem;
+    flex-shrink: 0;
+  }
+
+  .tech-pill {
+    flex-shrink: 0;
+    border-radius: 9999px;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  @keyframes tech-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+</style>
