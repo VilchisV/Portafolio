@@ -1,0 +1,103 @@
+---
+// @ts-nocheck
+// Formulario de contacto. Pega tu endpoint de Formspree en `action`
+// (https://formspree.io/f/xxxxxxx). Mientras diga TU_ID, el botón
+// abre el correo del visitante con el mensaje ya redactado.
+const action = "https://formspree.io/f/TU_ID";
+---
+
+<form id="contact-form" action={action} method="POST" class="flex w-full max-w-xl flex-col gap-4 text-left">
+  <div class="grid gap-4 sm:grid-cols-2">
+    <label class="flex flex-col gap-1.5 text-sm font-medium">
+      Nombre completo
+      <input
+        type="text"
+        name="name"
+        required
+        autocomplete="name"
+        placeholder="Tu nombre"
+        class="rounded-lg border border-tag-bg bg-primary px-3 py-2.5 font-normal outline-none transition focus:border-tertiary"
+      />
+    </label>
+
+    <label class="flex flex-col gap-1.5 text-sm font-medium">
+      Email
+      <input
+        type="email"
+        name="email"
+        required
+        autocomplete="email"
+        placeholder="tu@correo.com"
+        class="rounded-lg border border-tag-bg bg-primary px-3 py-2.5 font-normal outline-none transition focus:border-tertiary"
+      />
+    </label>
+  </div>
+
+  <label class="flex flex-col gap-1.5 text-sm font-medium">
+    Asunto
+    <input
+      type="text"
+      name="subject"
+      required
+      placeholder="¿De qué quieres hablar?"
+      class="rounded-lg border border-tag-bg bg-primary px-3 py-2.5 font-normal outline-none transition focus:border-tertiary"
+    />
+  </label>
+
+  <label class="flex flex-col gap-1.5 text-sm font-medium">
+    Mensaje
+    <textarea
+      name="message"
+      required
+      rows="5"
+      placeholder="Cuéntame tu idea o propuesta..."
+      class="resize-y rounded-lg border border-tag-bg bg-primary px-3 py-2.5 font-normal outline-none transition focus:border-tertiary"
+    ></textarea>
+  </label>
+
+  <button
+    type="submit"
+    class="rounded-xl bg-button-primary px-5 py-2.5 font-semibold text-primary transition hover:opacity-85"
+  >
+    Enviar mensaje
+  </button>
+
+  <p id="form-status" class="hidden text-sm font-medium"></p>
+</form>
+
+<script>
+  // @ts-nocheck
+  const form = document.getElementById("contact-form");
+  const status = document.getElementById("form-status");
+
+  form?.addEventListener("submit", async (event) => {
+    // Sin endpoint de Formspree todavía: se envía por mailto
+    if (form.action.includes("TU_ID")) {
+      event.preventDefault();
+      const data = new FormData(form);
+      const subject = encodeURIComponent(data.get("subject"));
+      const body = encodeURIComponent(
+        `Nombre: ${data.get("name")}\nEmail: ${data.get("email")}\n\n${data.get("message")}`
+      );
+      window.location.href = `mailto:manuelvilchislopez7@gmail.com?subject=${subject}&body=${body}`;
+      return;
+    }
+
+    event.preventDefault();
+    status.classList.remove("hidden");
+    status.textContent = "Enviando...";
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+      });
+      if (!response.ok) throw new Error();
+      form.reset();
+      status.textContent = "Mensaje enviado. Te respondo lo antes posible.";
+    } catch {
+      status.textContent = "No se pudo enviar. Escríbeme directo a manuelvilchislopez7@gmail.com";
+    }
+  });
+</script>
