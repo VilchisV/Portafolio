@@ -1,4 +1,6 @@
 [
-    {"label":"Github","icon":"ant-design:github-filled","link":"https://github.com/VilchisV"},
-    {"label":"LinkedIn","icon":"ant-design:linkedin-filled","link":"https://www.linkedin.com/in/VilchisV"}
+    {"label":"Github","icon":"ant-design:github-filled","link":"https://github.com/VilchisV","places": ["hero", "contact"]},
+    {"label":"LinkedIn","icon":"ant-design:linkedin-filled","link":"https://www.linkedin.com/in/VilchisV","places": ["hero", "contact"]},
+    { "label": "Correo", "link": "mailto:manuelvilchislopez7@gmail.com", "icon": "mdi:email", "places": ["contact"] }
+
 ]

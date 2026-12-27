@@ -10,7 +10,7 @@
     --color-button-primary: #030712;
     --color-tertiary: #4b5563;
     --color-tag-bg: #e5e7eb;
-    --color-secondary-bg: #f9fafb;
+    --color-secondary-bg: #f3f4f6;
     --color-section-alt: #f3f4f6;
 }
 
@@ -37,7 +37,6 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-/* Escala de tamaños: títulos grandes, texto cómodo de leer */
 h1 {
     font-size: clamp(2.25rem, 5vw, 3.5rem);
     font-weight: 800;
@@ -63,8 +62,6 @@ p {
     color: var(--color-tertiary);
 }
 
-/* Fondo alternado para separar visualmente cada sección.
-   Se aplica a la <section> que quieras destacar. */
 .section-alt {
     background-color: var(--color-section-alt);
     border-radius: 1.5rem;

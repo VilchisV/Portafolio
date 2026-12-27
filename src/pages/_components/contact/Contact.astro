@@ -1,0 +1,36 @@
+---
+// @ts-nocheck
+import Tag from "@shared/components/Tag.astro";
+import tagsData from "@shared/data/TagsData.json";
+import Button from "@shared/components/Button.astro";
+import ContactForm from "./ContactForm.astro";
+import socialLinksData from "@shared/data/SocialLinksData.json";
+---
+
+<section
+  id="contact"
+  class="contact mx-auto flex w-full max-w-[1100px] flex-col items-center gap-8 px-4 py-20 text-center scroll-mt-24"
+>
+  <Tag label={tagsData.contact} />
+
+  <div class="grid w-full items-start gap-12 md:grid-cols-2">
+    <div class="flex flex-col items-center gap-8">
+      <div class="flex flex-col gap-3">
+        <h2>¿Trabajamos juntos?</h2>
+        <p class="max-w-[55ch] text-lg">
+          Escríbeme por cualquiera de estos canales o déjame un mensaje en el formulario.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        {socialLinksData
+          .filter((social) => social.places.includes("contact"))
+          .map(({ label, link, icon }) => (
+            <Button icon={icon} label={label} href={link} />
+          ))}
+      </div>
+    </div>
+
+    <ContactForm />
+  </div>
+</section>

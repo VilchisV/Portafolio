@@ -1,4 +1,15 @@
 ---
-const {label,href}=Astro.props;
+// @ts-nocheck
+const { label, href, icon } = Astro.props;
+const isExternal = href?.startsWith("http");
 ---
-<a class="px-3 py-2 bg-button-primary rounded-xl text-primary" href={href}>{label}</a>
+
+<a
+  class="flex items-center gap-2 rounded-xl bg-button-primary px-4 py-2.5 font-semibold text-primary transition hover:opacity-85"
+  href={href}
+  target={isExternal ? "_blank" : undefined}
+  rel={isExternal ? "noopener noreferrer" : undefined}
+>
+  {icon && <iconify-icon icon={icon} class="text-lg"></iconify-icon>}
+  {label}
+</a>
