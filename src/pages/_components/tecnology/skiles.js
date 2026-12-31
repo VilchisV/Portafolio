@@ -8,7 +8,12 @@ export const languagesData = [
   { name: "React", logo: "https://svgl.app/library/react_light.svg" },
   { name: "Django", logo: "https://svgl.app/library/django.svg" },
   { name: "Bootstrap", logo: "https://svgl.app/library/bootstrap.svg" },
-  { name: "Tailwind CSS", logo: "https://svgl.app/library/tailwindcss.svg" },
+  /*{ name: "Tailwind CSS", logo: "https://svgl.app/library/tailwindcss.svg" },
+  { name: "SQLite", logo: "https://svgl.app/library/sqlite.svg" },
+{ name: "SQL Server", logo: "https://svgl.app/library/sqlserver.svg" },
+{ name: "Streamlit", logo: "https://svgl.app/library/streamlit.svg" },
+{ name: "Swift", logo: "https://svgl.app/library/swift.svg" },
+{ name: "PHP", logo: "https://svgl.app/library/php.svg" },*/
   { name: "PostgreSQL", logo: "https://svgl.app/library/postgresql.svg" },
   { name: "MySQL", logo: "https://svgl.app/library/mysql-icon-light.svg" },
   
@@ -21,4 +26,5 @@ export const toolsData = [
   { name: "Figma", logo: "https://svgl.app/library/figma.svg" },
   { name: "VS Code", logo: "https://svgl.app/library/vscode.svg" },
   { name: "Linux", logo: "https://svgl.app/library/linux.svg" },
+ // { name: "Postman", logo: "https://svgl.app/library/postman.svg" },
 ];

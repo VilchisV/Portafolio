@@ -1,26 +1,26 @@
  [{
     "slug": "afterparty",
-    "image": "/public/images/img",
+    "image": "/images/projects/afterparty.png",
     "title": "AfterParty-Ecommerce",
-    "type": "Proyecto académico · Contribución",
+    "type": "Full-Stack · Contribución",
     "description":
       "Vista 'About us' con HTML, CSS y Bootstrap desde diseño en Figma; flujo colaborativo con Git/GitHub por ramas hasta fusionar a main.",
-    "technologies": ["HTML", "CSS", "Bootstrap", "Figma", "Git", "GitHub"],
+    "technologies": ["HTML", "CSS", "Bootstrap", "Figma", "Git", "GitHub","React"],
     "href": "https://github.com/AngelSantiagoR/AfterParty"
   },
   {
     "slug":"ptar",
-    "image": "/public/images/ptar.png",
+    "image": "/images/projects/ptar.png",
     "title": "Página Web PTAR",
     "type": "Front-end · Contribución",
     "description":
       "Interfaz de monitoreo de la planta de tratamiento de aguas residuales de la FES Acatlán, con gráficas dinámicas y autenticación por rol.",
-    "technologies": ["HTML", "CSS", "JavaScript", "Django", "Python", "Pandas"],
+    "technologies": ["HTML", "CSS", "JavaScript", "Django", "Python", "SQLite","Docker"],
     "href": "https://github.com/venom-snake709/planta_agua"
   },
   {
     "slug": "gestor-tareas",
-    "image": "/public/images/gestor-tareas.png",
+    "image": "/images/projects/gestor-tareas.png",
     "title": "Gestor de tareas",
     "type": "Proyecto personal",
     "description":
@@ -29,13 +29,13 @@
     "href": "https://github.com/VilchisV/Gestor_de_tareas"
   },
   {
-    "slug": "capycode",
-    "image": "/public/images/capy.png",
-    "title": "CapyCode",
+    "slug": "interactivos",
+    "image": "/images/projects/fl.png",
+    "title": "Paginas Interactivas",
     "type": "Proyecto personal",
     "description":
-      "Sistema en Python para la gestión de una óptica: agenda y citas, clientes, inventario, productos y ventas.",
-    "technologies": ["Python", "Pandas"],
-    "href": "https://github.com/VilchisV/Proyecto"
+    "Experiencias web interactivas y personalizables",
+    "technologies": ["HTML", "CSS","JavaScript","Netlify"],
+    "href": ""
   }
  ]
