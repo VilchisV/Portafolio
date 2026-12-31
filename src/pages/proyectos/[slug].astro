@@ -24,7 +24,7 @@ const { title, type, technologies, href, image } = frontmatter;
     <h1 class="text-center text-4xl font-bold text-primary-text">{title}</h1>
 
     <div class="aspect-video w-full overflow-hidden rounded-2xl bg-tag-bg shadow">
-      <img src={image} alt={`Imagen del proyecto ${title}`} class="h-full w-full object-cover" />
+      <img src={image} alt={`Imagen del proyecto ${title}`} class="h-full w-full object-fill" />
     </div>
 
     <div class="prose max-w-none text-gray-600 dark:text-gray-300">
@@ -44,3 +44,4 @@ const { title, type, technologies, href, image } = frontmatter;
     )}
   </main>
 </Layout>
+
